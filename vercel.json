@@ -2,11 +2,11 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
     "backend": {
-      "root": "backend",
+      "root": "krikbuzz-live/backend",
       "framework": "express"
     },
     "frontend": {
-      "root": "frontend",
+      "root": "krikbuzz-live/frontend",
       "framework": "vite"
     }
   },
