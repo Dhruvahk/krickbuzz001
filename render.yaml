@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: krickbuzz-backend
+    runtime: node
+    plan: free
+    rootDir: krikbuzz-live/backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: 10000
+      - key: DISABLE_REDIS
+        value: true
+      - key: DB_PATH
+        value: /var/data/krikbuzz.db
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: CORS_ORIGIN
+        value: "*"
+      - key: SIMULATOR_ENABLED
+        value: true
+      - key: SIMULATOR_INTERVAL_MS
+        value: 2500
+      - key: SIMULATOR_OVERS
+        value: 5
+    disk:
+      name: krickbuzz-data
+      mountPath: /var/data
+      sizeGB: 1

@@ -23,7 +23,6 @@ export async function startServer(overrides = {}) {
 
   const store = createSqliteStore(opts.dbPath);
 
-  // Seed default admin account if not present (enforced server-side)
   if (!store.getUserByEmail(config.admin.email)) {
     store.createUser({
       email: config.admin.email,
@@ -88,7 +87,6 @@ export async function startServer(overrides = {}) {
   return { server, app, store, pubsub, simulator, wsHub, port: actualPort, shutdown };
 }
 
-// Run directly when executed as entrypoint
 if (import.meta.url === `file://${process.argv[1]}`) {
   const instance = await startServer();
   const handleSignal = async (sig) => {
