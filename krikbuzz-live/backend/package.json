@@ -1,0 +1,22 @@
+{
+  "name": "krikbuzz-live-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --no-warnings src/server.js",
+    "dev": "node --no-warnings --watch src/server.js",
+    "test": "node --no-warnings --test tests/unit.test.js tests/contract.test.js",
+    "test:unit": "node --no-warnings --test tests/unit.test.js",
+    "test:contract": "node --no-warnings --test tests/contract.test.js",
+    "test:load": "node --no-warnings tests/load-ws.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "redis": "^4.7.0",
+    "ws": "^8.18.0"
+  }
+}
